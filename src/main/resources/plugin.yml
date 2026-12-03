@@ -1,4 +1,12 @@
 name: BipedCats
-version: 1.0.0
+version: 1.0.1
 main: dev.bipedcats.BipedCats
 api-version: '26.3'
+commands:
+  bipedcats:
+    description: Spawn a biped cat to verify its appearance
+    usage: /bipedcats test
+    permission: bipedcats.test
+permissions:
+  bipedcats.test:
+    default: op

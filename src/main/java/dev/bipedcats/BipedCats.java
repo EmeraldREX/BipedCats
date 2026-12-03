@@ -6,8 +6,11 @@ import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Cat;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -49,12 +52,34 @@ public final class BipedCats extends JavaPlugin implements Listener {
                 || oneIn <= 0 || ThreadLocalRandom.current().nextInt(oneIn) != 0) {
             return;
         }
-        getServer().getScheduler().runTask(this, () -> {
-            if (cat.isValid()) {
-                cat.getPersistentDataContainer().set(bipedKey, PersistentDataType.BYTE, (byte) 1);
-                restore(cat);
-            }
-        });
+        getServer().getScheduler().runTask(this, () -> convert(cat));
+    }
+
+    @Override
+    public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        if (args.length != 1 || !args[0].equalsIgnoreCase("test")) {
+            return false;
+        }
+        if (!(sender instanceof Player player)) {
+            sender.sendMessage("Run this command in-game.");
+            return true;
+        }
+        Cat cat = player.getWorld().spawn(player.getLocation(), Cat.class);
+        if (convert(cat)) {
+            sender.sendMessage("Spawned a biped cat at your feet.");
+        } else {
+            sender.sendMessage("The cat could not spawn here.");
+        }
+        return true;
+    }
+
+    private boolean convert(Cat cat) {
+        if (!cat.isValid()) {
+            return false;
+        }
+        cat.getPersistentDataContainer().set(bipedKey, PersistentDataType.BYTE, (byte) 1);
+        restore(cat);
+        return true;
     }
 
     @EventHandler
