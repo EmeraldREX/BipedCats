@@ -9,57 +9,53 @@ import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 final class CatModel {
-    private static final Material FUR = Material.ORANGE_CONCRETE;
-    private static final Material STRIPE = Material.ORANGE_TERRACOTTA;
+    private static final Material FUR = Material.LIGHT_GRAY_CONCRETE;
+    private static final Material STRIPE = Material.GRAY_CONCRETE;
     private static final Material CREAM = Material.WHITE_CONCRETE;
-    private static final Material IRIS = Material.LIME_CONCRETE;
+    private static final Material IRIS = Material.GREEN_CONCRETE;
     private static final Material PUPIL = Material.BLACK_CONCRETE;
     private static final Material PINK = Material.PINK_CONCRETE;
 
     // +Z faces forward. Animated parts rotate around the top of each limb.
     private static final Part[] PARTS = {
-        // Slender torso, chest and broad feline head.
-        new Part(FUR, 0, .32f, 0, .25f, .33f, .19f, 0),
-        new Part(CREAM, 0, .37f, .095f, .14f, .21f, .024f, 0),
-        new Part(FUR, 0, .64f, .025f, .38f, .245f, .24f, 0),
-        // Taper the ears in three steps and move the tips outward.
-        new Part(FUR, -.133f, .87f, .015f, .116f, .061f, .10f, 0),
-        new Part(FUR, .133f, .87f, .015f, .116f, .061f, .10f, 0),
-        new Part(FUR, -.15f, .93f, .015f, .081f, .063f, .086f, 0),
-        new Part(FUR, .15f, .93f, .015f, .081f, .063f, .086f, 0),
-        new Part(FUR, -.167f, .992f, .015f, .046f, .051f, .065f, 0),
-        new Part(FUR, .167f, .992f, .015f, .046f, .051f, .065f, 0),
-        new Part(PINK, -.141f, .885f, .067f, .063f, .046f, .012f, 0),
-        new Part(PINK, .141f, .885f, .067f, .063f, .046f, .012f, 0),
-        new Part(PINK, -.154f, .931f, .060f, .039f, .037f, .012f, 0),
-        new Part(PINK, .154f, .931f, .060f, .039f, .037f, .012f, 0),
-        // Tabby stripes, green eyes with slit pupils, and two whisker pads.
-        new Part(STRIPE, 0, .818f, .147f, .025f, .066f, .009f, 0),
-        new Part(STRIPE, -.047f, .834f, .147f, .021f, .05f, .009f, 0),
-        new Part(STRIPE, .047f, .834f, .147f, .021f, .05f, .009f, 0),
-        new Part(IRIS, -.099f, .752f, .149f, .075f, .058f, .012f, 0),
-        new Part(IRIS, .099f, .752f, .149f, .075f, .058f, .012f, 0),
-        new Part(PUPIL, -.099f, .752f, .157f, .018f, .058f, .008f, 0),
-        new Part(PUPIL, .099f, .752f, .157f, .018f, .058f, .008f, 0),
-        new Part(CREAM, -.044f, .672f, .16f, .093f, .058f, .038f, 0),
-        new Part(CREAM, .044f, .672f, .16f, .093f, .058f, .038f, 0),
-        new Part(PINK, 0, .717f, .183f, .05f, .027f, .017f, 0),
-        new Part(CREAM, -.169f, .709f, .17f, .16f, .012f, .013f, 0),
-        new Part(CREAM, .169f, .709f, .17f, .16f, .012f, .013f, 0),
-        new Part(CREAM, -.163f, .685f, .167f, .146f, .012f, .013f, 0),
-        new Part(CREAM, .163f, .685f, .167f, .146f, .012f, .013f, 0),
-        // Arms and hind legs swing in opposing pairs.
-        new Part(FUR, -.157f, .409f, 0, .08f, .19f, .085f, -1),
-        new Part(FUR, .157f, .409f, 0, .08f, .19f, .085f, 1),
-        new Part(FUR, -.067f, 0, .027f, .097f, .33f, .14f, 2),
-        new Part(FUR, .067f, 0, .027f, .097f, .33f, .14f, -2),
-        // The tail runs out to one side before curling upright.
-        new Part(FUR, .079f, .31f, -.125f, .16f, .066f, .08f, 0),
-        new Part(STRIPE, .18f, .327f, -.158f, .082f, .064f, .071f, 0),
-        new Part(FUR, .246f, .347f, -.17f, .076f, .092f, .067f, 0),
-        new Part(STRIPE, .276f, .432f, -.17f, .065f, .076f, .062f, 0),
-        new Part(FUR, .282f, .504f, -.17f, .056f, .08f, .055f, 0),
-        new Part(STRIPE, .263f, .579f, -.161f, .061f, .061f, .052f, 0)
+        // Compact body and pale cheeks, with a darker saddle across the back.
+        new Part(FUR, 0, .25f, 0, .26f, .28f, .21f, 0),
+        new Part(STRIPE, 0, .30f, -.085f, .24f, .21f, .07f, 0),
+        new Part(CREAM, 0, .285f, .103f, .165f, .24f, .026f, 0),
+        new Part(CREAM, 0, .52f, .032f, .34f, .23f, .25f, 0),
+        new Part(FUR, 0, .665f, .031f, .342f, .086f, .253f, 0),
+        // Short, stepped ears with pink centers.
+        new Part(STRIPE, -.117f, .744f, .035f, .097f, .058f, .095f, 0),
+        new Part(STRIPE, .117f, .744f, .035f, .097f, .058f, .095f, 0),
+        new Part(FUR, -.13f, .801f, .034f, .061f, .039f, .072f, 0),
+        new Part(FUR, .13f, .801f, .034f, .061f, .039f, .072f, 0),
+        new Part(PINK, -.122f, .757f, .083f, .045f, .035f, .012f, 0),
+        new Part(PINK, .122f, .757f, .083f, .045f, .035f, .012f, 0),
+        // Eyes, markings and a shallow muzzle.
+        new Part(STRIPE, 0, .698f, .158f, .026f, .052f, .009f, 0),
+        new Part(STRIPE, -.05f, .72f, .158f, .025f, .028f, .009f, 0),
+        new Part(STRIPE, .05f, .72f, .158f, .025f, .028f, .009f, 0),
+        new Part(IRIS, -.096f, .628f, .159f, .061f, .043f, .012f, 0),
+        new Part(IRIS, .096f, .628f, .159f, .061f, .043f, .012f, 0),
+        new Part(PUPIL, -.096f, .628f, .167f, .022f, .043f, .008f, 0),
+        new Part(PUPIL, .096f, .628f, .167f, .022f, .043f, .008f, 0),
+        new Part(CREAM, 0, .545f, .166f, .134f, .065f, .046f, 0),
+        new Part(PINK, 0, .593f, .191f, .047f, .027f, .017f, 0),
+        new Part(FUR, -.125f, .599f, .158f, .067f, .012f, .01f, 0),
+        new Part(FUR, .125f, .599f, .158f, .067f, .012f, .01f, 0),
+        new Part(FUR, -.121f, .577f, .158f, .055f, .012f, .01f, 0),
+        new Part(FUR, .121f, .577f, .158f, .055f, .012f, .01f, 0),
+        // Short forelegs and pale hind legs swing in opposing pairs.
+        new Part(FUR, -.156f, .343f, .021f, .077f, .138f, .088f, -1),
+        new Part(FUR, .156f, .343f, .021f, .077f, .138f, .088f, 1),
+        new Part(CREAM, -.069f, 0, .034f, .094f, .26f, .135f, 2),
+        new Part(CREAM, .069f, 0, .034f, .094f, .26f, .135f, -2),
+        // A long, narrow tail extends behind the body and curves outward.
+        new Part(STRIPE, .012f, .255f, -.158f, .064f, .067f, .15f, 0),
+        new Part(FUR, .045f, .273f, -.253f, .065f, .063f, .10f, 0),
+        new Part(STRIPE, .091f, .302f, -.324f, .071f, .068f, .083f, 0),
+        new Part(FUR, .142f, .342f, -.369f, .071f, .079f, .062f, 0),
+        new Part(STRIPE, .182f, .402f, -.383f, .059f, .082f, .053f, 0)
     };
 
     private final Cat cat;

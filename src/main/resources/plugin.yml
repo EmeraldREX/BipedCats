@@ -1,5 +1,5 @@
 name: BipedCats
-version: 1.0.2
+version: 1.0.3
 main: dev.bipedcats.BipedCats
 api-version: '26.3'
 commands:
